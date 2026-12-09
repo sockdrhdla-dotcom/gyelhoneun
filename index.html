@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTER UNIVERSITY — Character & World Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0d1f3c;
+      --navy-main: #162e54;
+      --crimson: #8b1e3f;
+      --gold: #c29b48;
+      --gold-soft: #f5eedc;
+      --bg-page: #f2f4f7;
+      --bg-card: #ffffff;
+      --border-light: #dce2ea;
+      --text-main: #1b2430;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding: 36px 24px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 캡쳐 최적화 고정폭 컨테이너 */
+    .portal-wrapper {
+      width: 1080px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #d1d8e0;
+      box-shadow: 0 12px 32px rgba(13, 31, 60, 0.08);
+    }
+
+    /* 미국 대학 공식 홈페이지 상단 헤더 */
+    .uni-topbar {
+      background-color: var(--navy-deep);
+      color: #cbd5e1;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 40px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .uni-header {
+      background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-deep) 100%);
+      color: #ffffff;
+      padding: 32px 40px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 5px solid var(--crimson);
+    }
+
+    .uni-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .uni-crest {
+      width: 58px;
+      height: 64px;
+      border: 2px solid var(--gold);
+      border-radius: 6px 6px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(194, 155, 72, 0.12);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .uni-crest span {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .uni-crest small {
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      color: #e2e8f0;
+      margin-top: 3px;
+    }
+
+    .uni-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .uni-title p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .uni-meta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .uni-meta strong {
+      color: var(--gold);
+    }
+
+    /* 본문 영역 */
+    .portal-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* 섹션 타이틀 (대학 포털 스타일) */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--navy-deep);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      letter-spacing: 0.02em;
+    }
+
+    .section-heading .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       학생증 카드 공통 스타일
+    ========================= */
+    .id-card {
+      background-color: var(--bg-card);
+      border: 1px solid #c9d2de;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(13, 31, 60, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .id-card-banner {
+      background-color: var(--navy-deep);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .id-card.main-card .id-card-banner {
+      background: linear-gradient(90deg, var(--navy-deep) 0%, var(--crimson) 100%);
+      padding: 12px 24px;
+    }
+
+    .id-banner-left {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .id-banner-left::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold);
+      border-radius: 50%;
+    }
+
+    .id-banner-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    /* 1216 x 832 비율 이미지 컨테이너 */
+    .char-photo-box {
+      width: 100%;
+      aspect-ratio: 1216 / 832;
+      background-color: #e5eaf0;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .char-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-stamp {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background-color: rgba(13, 31, 60, 0.82);
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(194, 155, 72, 0.5);
+    }
+
+    /* 타원형 태그 가로 나열 */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 13px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      background-color: #eef2f8;
+      color: var(--navy-deep);
+      border: 1px solid #cbd5e1;
+    }
+
+    .pill.mbti {
+      background-color: var(--navy-deep);
+      color: #ffffff;
+      border-color: var(--navy-deep);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .id-card.main-card .pill.mbti {
+      background-color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    /* 학생증 하단 바코드 푸터 */
+    .id-card-footer {
+      margin-top: auto;
+      background-color: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .barcode {
+      height: 20px;
+      width: 110px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1b2430 0px, #1b2430 2px,
+        transparent 2px, transparent 4px,
+        #1b2430 4px, #1b2430 5px,
+        transparent 5px, transparent 8px,
+        #1b2430 8px, #1b2430 11px,
+        transparent 11px, transparent 13px
+      );
+      opacity: 0.85;
+    }
+
+    .id-serial {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================
+       메인 캐릭터 레이아웃
+    ========================= */
+    .main-card-content {
+      padding: 24px 28px 26px;
+    }
+
+    .main-top-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .main-photo-wrap {
+      border: 2px solid var(--navy-deep);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #e5eaf0;
+    }
+
+    .main-photo-wrap .char-photo-box {
+      border-bottom: none;
+    }
+
+    .char-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+    }
+
+    .char-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .char-role-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--crimson);
+      background-color: #fdf2f4;
+      border: 1px solid #f2cad4;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .info-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .info-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .main-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .detail-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--navy-main);
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+
+    .detail-box h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .detail-box h4 span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .detail-box .info-list {
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    /* =========================
+       서브 캐릭터 3열 학생증 그리드
+    ========================= */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .sub-card-body {
+      padding: 18px 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sub-card-body .char-name {
+      font-size: 20px;
+    }
+
+    .sub-card-body .info-list {
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    /* =========================
+       배경: 애스터 대학 & 학사일정(달력 스타일)
+    ========================= */
+    .campus-intro {
+      background: linear-gradient(90deg, #f8fafc 0%, #f5eedc 100%);
+      border-left: 5px solid var(--navy-deep);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 18px 24px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .campus-intro h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .campus-intro p {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .campus-loc-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy-deep);
+      background-color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* 달력 스타일 컨테이너 */
+    .calendar-frame {
+      border: 1px solid #c9d2de;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(13, 31, 60, 0.05);
+    }
+
+    .calendar-header {
+      background-color: var(--navy-deep);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--crimson);
+    }
+
+    .calendar-header-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cal-rings {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      border: 2px solid #ffffff;
+    }
+
+    .calendar-header h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+
+    .calendar-header span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .calendar-months-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .month-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .month-row:last-child {
+      border-bottom: none;
+    }
+
+    .month-label {
+      background-color: #f4f6f9;
+      border-right: 1px solid var(--border-light);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .month-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.12em;
+    }
+
+    .month-ko {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .month-events {
+      list-style: none;
+      padding: 14px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .month-events li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .event-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background-color: var(--gold-soft);
+      border: 1px solid #e2cfa2;
+      padding: 2px 10px;
+      border-radius: 5px;
+      min-width: 112px;
+      text-align: center;
+    }
+
+    .event-desc {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* =========================
+       태화 그룹과 세연 그룹 (좌우 균등 + 하단 협력 관계)
+    ========================= */
+    .corp-section-wrap {
+      margin-top: 32px;
+    }
+
+    .corp-sub-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .corp-sub-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background-color: var(--crimson);
+    }
+
+    .corp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .corp-card {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--navy-deep);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .corp-card.seyeon {
+      border-top-color: var(--crimson);
+    }
+
+    .corp-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .corp-card-header h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .corp-card-header span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .corp-card .info-list {
+      font-size: 14px;
+      gap: 8px;
+    }
+
+    .corp-alliance-banner {
+      background-color: var(--navy-deep);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid var(--gold);
+    }
+
+    .alliance-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background-color: var(--gold);
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .alliance-text {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* 푸터 */
+    .portal-footer {
+      background-color: #f4f6f9;
+      border-top: 1px solid var(--border-light);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrapper">
+    <!-- 대학 포털 상단 바 -->
+    <div class="uni-topbar">
+      <span>Manhattan, New York • Official Student &amp; Campus Directory</span>
+      <span>Academic Year Archive</span>
+    </div>
+
+    <!-- 대학 헤더 -->
+    <header class="uni-header">
+      <div class="uni-brand">
+        <div class="uni-crest">
+          <span>A</span>
+          <small>EST. NY</small>
+        </div>
+        <div class="uni-title">
+          <h1>ASTER UNIVERSITY</h1>
+          <p>애스터 대학교 학생 명부 및 캠퍼스 안내</p>
+        </div>
+      </div>
+      <div class="uni-meta">
+        <div>LOCATION: <strong>MANHATTAN, NYC</strong></div>
+        <div>STATUS: <strong>VERIFIED STUDENT ID</strong></div>
+      </div>
+    </header>
+
+    <main class="portal-body">
+      <!-- =========================
+           MAIN CHARACTER
+      ========================= -->
+      <section>
+        <div class="section-heading">
+          <h2>Main Character</h2>
+          <span class="section-tag">Primary Student ID</span>
+        </div>
+
+        <article class="id-card main-card">
+          <div class="id-card-banner">
+            <div class="id-banner-left">ASTER UNIVERSITY — STUDENT ID</div>
+            <div class="id-banner-right">BUSINESS ADMINISTRATION • JUNIOR</div>
+          </div>
+
+          <div class="main-card-content">
+            <div class="main-top-grid">
+              <!-- 메인 캐릭터 사진 (1216x832 비율) -->
+              <div class="main-photo-wrap">
+                <div class="char-photo-box">
+                  <img src="권도하.png" alt="권도하" />
+                  <div class="photo-stamp">ID PHOTO</div>
+                </div>
+              </div>
+
+              <!-- 기본 프로필 -->
+              <div>
+                <div class="char-name-row">
+                  <h3 class="char-name">권도하</h3>
+                  <span class="char-role-badge">MAIN CHARACTER</span>
+                </div>
+
+                <div class="pill-row">
+                  <span class="pill mbti">ESTP</span>
+                  <span class="pill">제멋대로</span>
+                  <span class="pill">충동적</span>
+                  <span class="pill">책임감</span>
+                </div>
+
+                <ul class="info-list">
+                  <li>만 22세 · 생일 12/20 · 185cm</li>
+                  <li>태화 그룹 후계자</li>
+                  <li>애스터 대학 경영학과 3학년</li>
+                  <li>밴드부 기타리스트(일렉트릭 기타)</li>
+                  <li>애쉬브라운 헤어(염색) + 회색 눈</li>
+                  <li>제멋대로인 성격을 타고났지만 어머니의 잔소리로 책임감도 갖게 됨</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 일상 / 과거 / 기타 -->
+            <div class="main-detail-grid">
+              <div class="detail-box">
+                <h4>일상 <span>DAILY</span></h4>
+                <ul class="info-list">
+                  <li>자기관리 차원에서 꾸준히 운동(수영/테니스)</li>
+                  <li>주에 3~4회 밴드부 합주</li>
+                  <li>파티나 회식에는 빠지지 않는 편</li>
+                </ul>
+              </div>
+
+              <div class="detail-box">
+                <h4>과거 <span>HISTORY</span></h4>
+                <ul class="info-list">
+                  <li>부모님이 미국 사업 확장을 위해 미국에 체류하던 중에 태어남</li>
+                  <li>5세~12세 동안은 한국에서 친할머니 댁에서 지냄</li>
+                  <li>중학교부터 미국에서 학교 다님</li>
+                </ul>
+              </div>
+
+              <div class="detail-box">
+                <h4>기타 <span>NOTES</span></h4>
+                <ul class="info-list">
+                  <li>원나잇 경험 O</li>
+                  <li>클로이와 기간제 연애 중(귀국까지)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-card-footer">
+            <div class="barcode"></div>
+            <div class="id-serial">ASTER-ID // KWON-DOHA-1220</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================
+           SUB CHARACTER
+      ========================= -->
+      <section>
+        <div class="section-heading">
+          <h2>Sub Characters</h2>
+          <span class="section-tag">Campus Directory</span>
+        </div>
+
+        <div class="sub-grid">
+          <!-- 클로이 헤이즈 -->
+          <article class="id-card">
+            <div class="id-card-banner">
+              <div class="id-banner-left">STUDENT ID</div>
+              <div class="id-banner-right">MARKETING • 2ND YR</div>
+            </div>
+            <div class="char-photo-box">
+              <img src="클로이.png" alt="클로이 헤이즈" />
+            </div>
+            <div class="sub-card-body">
+              <div class="char-name-row">
+                <h3 class="char-name">클로이 헤이즈</h3>
+              </div>
+              <div class="pill-row">
+                <span class="pill mbti">ESFJ</span>
+                <span class="pill">영악함</span>
+              </div>
+              <ul class="info-list">
+                <li>만 20세(성인)</li>
+                <li>생일: 4/3</li>
+                <li>애스터 대학 마케팅학과 2학년</li>
+                <li>밴드부 메인 보컬</li>
+                <li>권도하의 기간제 여자친구</li>
+              </ul>
+            </div>
+            <div class="id-card-footer">
+              <div class="barcode"></div>
+              <div class="id-serial">CHLOE-0403</div>
+            </div>
+          </article>
+
+          <!-- 제이크 밀러 -->
+          <article class="id-card">
+            <div class="id-card-banner">
+              <div class="id-banner-left">STUDENT ID</div>
+              <div class="id-banner-right">SPORTS MGMT • 3RD YR</div>
+            </div>
+            <div class="char-photo-box">
+              <img src="제이크.png" alt="제이크 밀러" />
+            </div>
+            <div class="sub-card-body">
+              <div class="char-name-row">
+                <h3 class="char-name">제이크 밀러</h3>
+              </div>
+              <div class="pill-row">
+                <span class="pill mbti">ENTP</span>
+                <span class="pill">눈치 빠름</span>
+              </div>
+              <ul class="info-list">
+                <li>만 23세</li>
+                <li>생일: 7/8</li>
+                <li>애스터 대학 스포츠 경영학과 3학년</li>
+                <li>밴드부 드러머</li>
+                <li>권도하의 대학 친구</li>
+                <li>한국계 미국인(한국어는 거의 못함)</li>
+              </ul>
+            </div>
+            <div class="id-card-footer">
+              <div class="barcode"></div>
+              <div class="id-serial">JAKE-0708</div>
+            </div>
+          </article>
+
+          <!-- 네이트 브룩스 -->
+          <article class="id-card">
+            <div class="id-card-banner">
+              <div class="id-banner-left">STUDENT ID</div>
+              <div class="id-banner-right">BUSINESS • 4TH YR</div>
+            </div>
+            <div class="char-photo-box">
+              <img src="네이트.png" alt="네이트 브룩스" />
+            </div>
+            <div class="sub-card-body">
+              <div class="char-name-row">
+                <h3 class="char-name">네이트 브룩스</h3>
+              </div>
+              <div class="pill-row">
+                <span class="pill mbti">ENTJ</span>
+                <span class="pill">책임감</span>
+                <span class="pill">배려심</span>
+              </div>
+              <ul class="info-list">
+                <li>만 24세</li>
+                <li>생일: 12/3</li>
+                <li>애스터 대학 경영학과 4학년</li>
+                <li>수영부</li>
+                <li>미국 기업가의 아들</li>
+              </ul>
+            </div>
+            <div class="id-card-footer">
+              <div class="barcode"></div>
+              <div class="id-serial">NATE-1203</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================
+           배경 (애스터 대학 & 기업)
+      ========================= -->
+      <section>
+        <div class="section-heading">
+          <h2>Background &amp; Campus</h2>
+          <span class="section-tag">Worldview Overview</span>
+        </div>
+
+        <!-- 애스터 대학 소개 -->
+        <div class="campus-intro">
+          <div>
+            <h3>애스터 대학 (Aster University)</h3>
+            <p>뉴욕 맨해튼에 위치한 명문대학교</p>
+          </div>
+          <div class="campus-loc-badge">NEW YORK, MANHATTAN</div>
+        </div>
+
+        <!-- 일정 (달력 디자인 + 월별 리스트) -->
+        <div class="calendar-frame">
+          <div class="calendar-header">
+            <div class="calendar-header-title">
+              <div class="cal-rings">
+                <span class="cal-ring"></span>
+                <span class="cal-ring"></span>
+                <span class="cal-ring"></span>
+              </div>
+              <h4>Academic Calendar &amp; Events</h4>
+            </div>
+            <span>MONTHLY SCHEDULE</span>
+          </div>
+
+          <div class="calendar-months-list">
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">AUGUST</span>
+                <span class="month-ko">8월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">8/24 ~ 8/30</span>
+                  <span class="event-desc">웰컴 위크: 개강 직전 파티 주간</span>
+                </li>
+                <li>
+                  <span class="event-date">8/31</span>
+                  <span class="event-desc">1학기 개강</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">OCTOBER</span>
+                <span class="month-ko">10월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">10/30 ~ 11/1</span>
+                  <span class="event-desc">할로윈: 연중 최대 규모 파티</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">NOVEMBER</span>
+                <span class="month-ko">11월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">11/26 ~ 11/29</span>
+                  <span class="event-desc">추수감사절</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">DECEMBER</span>
+                <span class="month-ko">12월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">12/4 ~ 12/5</span>
+                  <span class="event-desc">윈터 포멀: 대학 공식 파티</span>
+                </li>
+                <li>
+                  <span class="event-date">12/20 ~ 1/18</span>
+                  <span class="event-desc">겨울방학</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">JANUARY</span>
+                <span class="month-ko">1월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">1/19</span>
+                  <span class="event-desc">2학기 개강</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">FEBRUARY</span>
+                <span class="month-ko">2월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">2/12 ~ 2/14</span>
+                  <span class="event-desc">밸런타인데이 파티</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="month-row">
+              <div class="month-label">
+                <span class="month-en">MARCH</span>
+                <span class="month-ko">3월</span>
+              </div>
+              <ul class="month-events">
+                <li>
+                  <span class="event-date">3/15 ~ 3/21</span>
+                  <span class="event-desc">봄방학</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 태화 그룹과 세연 그룹 -->
+        <div class="corp-section-wrap">
+          <h3 class="corp-sub-title">태화 그룹과 세연 그룹</h3>
+
+          <div class="corp-grid">
+            <div class="corp-card taehwa">
+              <div class="corp-card-header">
+                <h4>태화 그룹</h4>
+                <span>HOSPITALITY &amp; RESORT</span>
+              </div>
+              <ul class="info-list">
+                <li>호텔/리조트 사업 기반의 대기업</li>
+                <li>삼성동, 부산, 제주도, 미국 뉴욕 맨해튼, 일본 도쿄 등에 태화 그룹에서 운영하는 호텔이 있음</li>
+              </ul>
+            </div>
+
+            <div class="corp-card seyeon">
+              <div class="corp-card-header">
+                <h4>세연 그룹</h4>
+                <span>CONSTRUCTION</span>
+              </div>
+              <ul class="info-list">
+                <li>건설업 기반의 대기업</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="corp-alliance-banner">
+            <span class="alliance-tag">PARTNERSHIP</span>
+            <span class="alliance-text">태화 그룹과 세연 그룹은 협력 관계</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="portal-footer">
+      <span>ASTER UNIVERSITY • MANHATTAN CAMPUS</span>
+      <span>OFFICIAL CHARACTER &amp; WORLDVIEW PROFILE</span>
+    </footer>
+  </div>
+</body>
+</html>
